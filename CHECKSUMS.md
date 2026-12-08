@@ -1,10 +1,10 @@
-# Clasp Kernel v0.0.4 — Checksums
+# Clasp Kernel v0.0.5 — Checksums
 
 Verified SHA-256 hashes for clasp_kernel release artifacts.
 
 | Artifact | SHA-256 | Size |
 |---|---|---|
-| `ClaspKernel-0.0.4-mac-x64` | `68c69f8cc55d2d33b53d38f5f8e9d594e6c784adfb2ee0047ff1ef8dab2ee55f` | 0.44 MB |
+| `ClaspKernel-0.0.5-mac-x64` | `2a7042b5d42507a0efab304b7075b86a0eb678aaff107b151a2c3a3a36f3e1d3` | 0.44 MB |
 
 Verify with:
 

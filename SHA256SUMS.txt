@@ -1,1 +1,1 @@
-68c69f8cc55d2d33b53d38f5f8e9d594e6c784adfb2ee0047ff1ef8dab2ee55f  ClaspKernel-0.0.4-mac-x64
+2a7042b5d42507a0efab304b7075b86a0eb678aaff107b151a2c3a3a36f3e1d3  ClaspKernel-0.0.5-mac-x64
