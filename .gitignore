@@ -1,0 +1,9 @@
+*.exe
+*.dmg
+*.AppImage
+*.zip
+*.deb
+*.tar.gz
+*.blockmap
+target/
+*.log
