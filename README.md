@@ -6,7 +6,7 @@ Clasp Kernel is the native foundation for ClaspOS — a two-policy microkernel p
 
 This is the full "clasp" idea from Asimov's *Foundation*: two or more minds sharing one state, with the boundary between them enforced by a kernel rather than an app.
 
-**Latest release: v0.0.3**
+**Latest release: v0.0.4**
 
 ## Two policies, one kernel
 
@@ -31,7 +31,7 @@ make build                        # cargo build --release
 You get an MS-DOS-style text prompt:
 
 ```
-CLASP NATIVE  [Version 0.0.3]
+CLASP NATIVE  [Version 0.0.4]
 Boot hash: 9d616e4284e8cfab
 
 UNREGULATED:graphic_design> HELP
@@ -46,12 +46,12 @@ Commands: `HELP`, `MODE R|U`, `INDUSTRY`, `CLASP [name]`, `RUN <pid>`, `PS`, `CA
 
 Grab the binary for your platform from the [latest release](https://github.com/GlimmaryKarlR/ClaspKernel-Releases/releases/latest):
 
-- `ClaspKernel-0.0.3-mac-x64`
+- `ClaspKernel-0.0.4-mac-x64`
 
 Verify it with the checksums in `CHECKSUMS.md`:
 
 ```bash
-shasum -a 256 ClaspKernel-0.0.3-mac-x64
+shasum -a 256 ClaspKernel-0.0.4-mac-x64
 # or
 sha256sum -c SHA256SUMS.txt
 ```
