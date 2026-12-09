@@ -7,7 +7,7 @@ Clasp Kernel is the native foundation for ClaspOS — a two-policy microkernel p
 The project goal is a shareable kernel for data that is unregulated, including workflows and knowledge. And a protected kernel for regulated data that allows for agents to communicate with encrypted data, but only specific non-propreitary and programmed things. 
 
 
-**Latest release: v0.0.7**
+**Latest release: v0.0.8**
 
 ## Two policies, one kernel
 
@@ -31,7 +31,7 @@ make build                        # cargo build --release
 You get an MS-DOS-style text prompt:
 
 ```
-CLASP NATIVE  [Version 0.0.7]
+CLASP NATIVE  [Version 0.0.8]
 Boot hash: 9d616e4284e8cfab
 
 UNREGULATED:graphic_design> HELP
@@ -46,12 +46,12 @@ Commands: `HELP`, `MODE R|U`, `INDUSTRY`, `CLASP [name]`, `RUN <pid>`, `PS`, `CA
 
 Grab the binary for your platform from the [latest release](https://github.com/GlimmaryKarlR/ClaspKernel-Releases/releases/latest):
 
-- `ClaspKernel-0.0.7-mac-x64`
+- `ClaspKernel-0.0.8-mac-x64`
 
 Verify it with the checksums in `CHECKSUMS.md`:
 
 ```bash
-shasum -a 256 ClaspKernel-0.0.7-mac-x64
+shasum -a 256 ClaspKernel-0.0.8-mac-x64
 # or
 sha256sum -c SHA256SUMS.txt
 ```
@@ -103,7 +103,3 @@ The architecture is real — token and positional embeddings, causal multi-head 
 - Measured boot or real capability enforcement (Phase 2)
 - ClaspShell workspace, emitters, agent cluster in this environment (Phase 4)
 - Hardware drivers (Phase 5)
-
-## Design
-
-Full architecture and phased plan: [`001.md`](001.md).
