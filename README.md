@@ -7,18 +7,18 @@ Clasp Kernel is the native foundation for ClaspOS — a two-policy microkernel p
 The project goal is a shareable kernel for data that is unregulated, including workflows and knowledge. And a protected kernel for regulated data that allows for agents to communicate with encrypted data, but only specific non-propreitary and programmed things. 
 
 
-**Latest release: v0.1.3**
+**Latest release: v0.1.4**
 
 ## Two policies, one kernel
 
 The draft implements two policy layers in a single binary:
 
-| Layer | Industry | Egress | Sharing |
+| Layer | Industries | Egress | Sharing |
 |---|---|---|---|
-| **Regulated** | Healthcare | Blocked | No — private, audited, isolated |
-| **Unregulated** | Graphic Design | Allowed | Yes — encrypted agent mesh |
+| **Regulated** | Healthcare, Financial Services / Lending | Blocked | No — private, audited, isolated |
+| **Unregulated** | Graphic Design, Education | Allowed | Yes — encrypted agent mesh |
 
-They are isolated at the process level: each layer only sees its own processes and capabilities. Switch between them at runtime with `MODE R` or `MODE U`.
+They are isolated at the process level: each layer only sees its own processes and capabilities, and an industry cannot cross layers. Switch layers at runtime with `MODE R` or `MODE U`, then choose an industry with `INDUSTRY <id>` (`INDUSTRY` alone lists this layer's choices).
 
 
 ## Running it
@@ -31,16 +31,17 @@ make build                        # cargo build --release
 You get an MS-DOS-style text prompt:
 
 ```
-CLASP NATIVE  [Version 0.1.3]
+CLASP NATIVE  [Version 0.1.4]
 Boot hash: 9d616e4284e8cfab
 
-UNREGULATED:graphic_design> HELP
-UNREGULATED:graphic_design> MODE R
-REGULATED:healthcare> CLASP patient
-REGULATED:healthcare> PS
+UNREGULATED:graphic_design> INDUSTRY education
+UNREGULATED:education> MODE R
+REGULATED:healthcare> INDUSTRY lending
+REGULATED:lending> CLASP patient
+REGULATED:lending> PS
 ```
 
-Commands: `HELP`, `MODE R|U`, `INDUSTRY`, `CLASP [name]`, `RUN <pid>`, `PS`, `CAPS`, `LLM <prompt>`, `DONE <pid>`, `EXIT`.
+Commands: `HELP`, `MODE R|U`, `INDUSTRY [id]`, `CLASP [name]`, `RUN <pid>`, `PS`, `CAPS`, `LLM <prompt>`, `DONE <pid>`, `EXIT`.
 
 ## Download
 
@@ -48,18 +49,18 @@ Grab the binary for your platform from the [latest release](https://github.com/G
 
 | Platform | Artifact | Status |
 |---|---|---|
-| macOS (Intel x64) | `ClaspKernel-0.1.3-mac-x64` | Available |
-| macOS (Apple Silicon arm64) | `ClaspKernel-0.1.3-mac-arm64` | Available |
-| Windows (x64) | `ClaspKernel-0.1.3-windows-x64.exe` | Needs mingw-w64 cross-linker |
-| Linux (x64) | `ClaspKernel-0.1.3-linux-x64` | Needs Linux cross-linker |
-| Android (arm64, termux) | `ClaspKernel-0.1.3-android-arm64` | Needs Android NDK |
+| macOS (Intel x64) | `ClaspKernel-0.1.4-mac-x64` | Available |
+| macOS (Apple Silicon arm64) | `ClaspKernel-0.1.4-mac-arm64` | Available |
+| Windows (x64) | `ClaspKernel-0.1.4-windows-x64.exe` | Needs mingw-w64 cross-linker |
+| Linux (x64) | `ClaspKernel-0.1.4-linux-x64` | Needs Linux cross-linker |
+| Android (arm64, termux) | `ClaspKernel-0.1.4-android-arm64` | Needs Android NDK |
 
 The same kernel and ClaspLLM are in every binary — the only difference is the target platform.
 
 Verify it with the checksums in `CHECKSUMS.md`:
 
 ```bash
-shasum -a 256 ClaspKernel-0.1.3-mac-x64
+shasum -a 256 ClaspKernel-0.1.4-mac-x64
 # or
 sha256sum -c SHA256SUMS.txt
 ```
@@ -100,7 +101,7 @@ The architecture is real — token and positional embeddings, causal multi-head 
 - DOS-style interactive shell
 - ClaspLLM: a from-scratch, blank-slate transformer with bounded, policy-aware output and CLASP intent routing
 - Quantum-hash-shaped root-of-trust API (placeholder hash)
-- 13 unit tests covering hashing, policy isolation, capability binding, process lifecycle, and the LLM
+- 16 unit tests covering hashing, policy isolation, industry scoping, capability binding, process lifecycle, and the LLM
 - One-command release pipeline (`make ship`)
 
 ## What doesn't exist yet
