@@ -1,3 +1,5 @@
+99f6edf731bbeb055b957dc1f0221ac1cd4ddf30e0c05eb13e12b7cd12687fbc  ClaspKernel-0.1.2-android-arm64
+e569e8a3574f7a289edd62416de5bb1a7544bfe550a419626ed67308decaeac1  ClaspKernel-0.1.2-linux-x64
 9a21232f9c802fb52f2c1cfbc80ce722c0bfd6ca19fb1690b66949a52d984797  ClaspKernel-0.1.2-mac-arm64
 1df387ade0d45958882d4f0f5e0abf7d2681dfd249b2735b0ed5f2497922d7c5  ClaspKernel-0.1.2-mac-x64
-cd2bee3459988cfe97425d3a60aa52641bb1c119fffd045bbdea7754f7282822  ClaspKernel-0.1.2-windows-x64.exe
+c0fb5da4f205364032405fd97bf5cfaa9e25f8cefd66a5a063bf7e827994307f  ClaspKernel-0.1.2-windows-x64.exe
