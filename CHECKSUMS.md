@@ -1,12 +1,14 @@
-# Clasp Kernel v0.1.4 — Checksums
+# Clasp Kernel v0.1.5 — Checksums
 
 Verified SHA-256 hashes for clasp_kernel release artifacts.
 
 | Artifact | SHA-256 | Size |
 |---|---|---|
-| `ClaspKernel-0.1.4-mac-arm64` | `492e86325808f87ba8446063ff5560d76c28d35a44cd7704a7d3091d609d72a6` | 0.49 MB |
-| `ClaspKernel-0.1.4-mac-x64` | `79a9b29c510fef1202de0f6456a5be50cff0e71de40c8e515bce57e3c81109e6` | 0.46 MB |
-| `ClaspKernel-0.1.4-windows-x64.exe` | `c3ece6fc2c50822347d4de01343a24f75b1b18890c383124e4345005921cdd59` | 1.23 MB |
+| `ClaspKernel-0.1.5-android-arm64` | `6d6ab47da36ef6c5470aeb729555d9275f04c0ddc98f91406f11d27cc8edb4e7` | 0.56 MB |
+| `ClaspKernel-0.1.5-linux-x64` | `838d5837777ab83a2c44aad175ae253fbce81951d0508fd75566961096b73973` | 0.52 MB |
+| `ClaspKernel-0.1.5-mac-arm64` | `25d03242065d4f058c3f5eee1b2728c0225bc93fcb9d04875fab806bacd2fcd3` | 0.49 MB |
+| `ClaspKernel-0.1.5-mac-x64` | `b04d531e568c423dafa0909825b1bc2b3e276d4194d0eb693dc4b4c5b12f1b13` | 0.49 MB |
+| `ClaspKernel-0.1.5-windows-x64.exe` | `7757b9960fcc75108e6ae2315330292b8e6128efadf70892b11d182df53744d0` | 0.21 MB |
 
 Verify with:
 
