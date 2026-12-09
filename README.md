@@ -7,7 +7,7 @@ Clasp Kernel is the native foundation for ClaspOS — a two-policy microkernel p
 The project goal is a shareable kernel for data that is unregulated, including workflows and knowledge. And a protected kernel for regulated data that allows for agents to communicate with encrypted data, but only specific non-propreitary and programmed things. 
 
 
-**Latest release: v0.0.9**
+**Latest release: v0.1.0**
 
 ## Two policies, one kernel
 
@@ -31,7 +31,7 @@ make build                        # cargo build --release
 You get an MS-DOS-style text prompt:
 
 ```
-CLASP NATIVE  [Version 0.0.9]
+CLASP NATIVE  [Version 0.1.0]
 Boot hash: 9d616e4284e8cfab
 
 UNREGULATED:graphic_design> HELP
@@ -48,18 +48,18 @@ Grab the binary for your platform from the [latest release](https://github.com/G
 
 | Platform | Artifact | Status |
 |---|---|---|
-| macOS (Intel x64) | `ClaspKernel-0.0.9-mac-x64` | Available |
-| macOS (Apple Silicon arm64) | `ClaspKernel-0.0.9-mac-arm64` | Available |
-| Windows (x64) | `ClaspKernel-0.0.9-windows-x64.exe` | Needs mingw-w64 cross-linker |
-| Linux (x64) | `ClaspKernel-0.0.9-linux-x64` | Needs Linux cross-linker |
-| Android (arm64, termux) | `ClaspKernel-0.0.9-android-arm64` | Needs Android NDK |
+| macOS (Intel x64) | `ClaspKernel-0.1.0-mac-x64` | Available |
+| macOS (Apple Silicon arm64) | `ClaspKernel-0.1.0-mac-arm64` | Available |
+| Windows (x64) | `ClaspKernel-0.1.0-windows-x64.exe` | Needs mingw-w64 cross-linker |
+| Linux (x64) | `ClaspKernel-0.1.0-linux-x64` | Needs Linux cross-linker |
+| Android (arm64, termux) | `ClaspKernel-0.1.0-android-arm64` | Needs Android NDK |
 
 The same kernel and ClaspLLM are in every binary — the only difference is the target platform.
 
 Verify it with the checksums in `CHECKSUMS.md`:
 
 ```bash
-shasum -a 256 ClaspKernel-0.0.9-mac-x64
+shasum -a 256 ClaspKernel-0.1.0-mac-x64
 # or
 sha256sum -c SHA256SUMS.txt
 ```
