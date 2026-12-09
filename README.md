@@ -7,7 +7,7 @@ Clasp Kernel is the native foundation for ClaspOS — a two-policy microkernel p
 The project goal is a shareable kernel for data that is unregulated, including workflows and knowledge. And a protected kernel for regulated data that allows for agents to communicate with encrypted data, but only specific non-propreitary and programmed things. 
 
 
-**Latest release: v0.0.6**
+**Latest release: v0.0.7**
 
 ## Two policies, one kernel
 
@@ -31,7 +31,7 @@ make build                        # cargo build --release
 You get an MS-DOS-style text prompt:
 
 ```
-CLASP NATIVE  [Version 0.0.6]
+CLASP NATIVE  [Version 0.0.7]
 Boot hash: 9d616e4284e8cfab
 
 UNREGULATED:graphic_design> HELP
@@ -40,18 +40,18 @@ REGULATED:healthcare> CLASP patient
 REGULATED:healthcare> PS
 ```
 
-Commands: `HELP`, `MODE R|U`, `INDUSTRY`, `CLASP [name]`, `RUN <pid>`, `PS`, `CAPS`, `DONE <pid>`, `EXIT`.
+Commands: `HELP`, `MODE R|U`, `INDUSTRY`, `CLASP [name]`, `RUN <pid>`, `PS`, `CAPS`, `LLM <prompt>`, `DONE <pid>`, `EXIT`.
 
 ## Download
 
 Grab the binary for your platform from the [latest release](https://github.com/GlimmaryKarlR/ClaspKernel-Releases/releases/latest):
 
-- `ClaspKernel-0.0.6-mac-x64`
+- `ClaspKernel-0.0.7-mac-x64`
 
 Verify it with the checksums in `CHECKSUMS.md`:
 
 ```bash
-shasum -a 256 ClaspKernel-0.0.6-mac-x64
+shasum -a 256 ClaspKernel-0.0.7-mac-x64
 # or
 sha256sum -c SHA256SUMS.txt
 ```
@@ -66,13 +66,33 @@ sha256sum -c SHA256SUMS.txt
 
 > The current hash is a **deterministic placeholder** (FNV-style), not the quantum hash. Phase 0 of the design ports `quantumhasher2.py` to a canonical Rust implementation with deterministic floating-point. The API is already the contract that implementation will fill.
 
+## ClaspLLM
+
+There is a tiny language model inside the kernel, written from scratch in pure Rust with no dependencies. It is a blank-slate transformer — all weights are deterministic seeded values, with no downloaded model and no third-party weights — so the same binary can run anywhere Rust builds: a desktop, a refrigerator, or a car.
+
+It has a fixed 51-token vocabulary and a bounded output space: it can only emit control tokens from an allowlist. That is the deliberate limit on what it can do. Three roles are combined:
+
+- **Generation** — `LLM <prompt>` produces a short, in-domain answer made of control tokens
+- **Policy awareness** — it knows whether the active layer is Regulated or Unregulated. On Unregulated it refuses PHI/patient prompts; on Regulated it refuses share/upload/cloud prompts
+- **CLASP intent routing** — keywords map to domain tokens: design/vector → `<GRAPHIC_DESIGN>`, patient/health → `<HEALTHCARE>`, mobile/phone → `<MOBILE>`, and so on
+
+```
+UNREGULATED:graphic_design> LLM design a vector asset
+ClaspLLM[UNREGULATED]: <GRAPHIC_DESIGN> <UNREG> <EXPLAIN> <CLASP>
+UNREGULATED:graphic_design> LLM patient health record
+ClaspLLM[UNREGULATED]: <REFUSE> <HEALTHCARE> <UNREG>
+```
+
+The architecture is real — token and positional embeddings, causal multi-head attention, layer norm, feed-forward blocks, and an output head (20,800 parameters, two layers). Today a small hand-written prior biases the logits so the blank model still produces useful output; training replaces that prior later.
+
 ## What works today
 
 - Hosted binary runs on macOS
 - Two isolated policy layers with distinct industries and capabilities
 - DOS-style interactive shell
+- ClaspLLM: a from-scratch, blank-slate transformer with bounded, policy-aware output and CLASP intent routing
 - Quantum-hash-shaped root-of-trust API (placeholder hash)
-- 8 unit tests covering hashing, policy isolation, capability binding, and process lifecycle
+- 13 unit tests covering hashing, policy isolation, capability binding, process lifecycle, and the LLM
 - One-command release pipeline (`make ship`)
 
 ## What doesn't exist yet
