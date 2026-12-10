@@ -1,0 +1,6 @@
+22362b2082ce13b72f19ce8e493b91733a5c70abb37a55a51fbb455fda3e5ba2  ClaspKernel-0.1.7-android-arm64
+f6de136de5604550d87b222dbb1ca5464da243e2b9ceeb0f05ab1f82f508f0dd  ClaspKernel-0.1.7-linux-x64
+d28854741c58fb7a83a2c7816e9af2c4150ce16f933af6e5e796a848f78e27c6  ClaspKernel-0.1.7-mac-arm64
+e1ac04e7a485b451e0a7ef18b0d9b0b07fbf3d86094bbc1f2cb3e0ffb6457d2d  ClaspKernel-0.1.7-mac-x64
+f3b4a7059139f7bbe82729c71534e96299db445380d0b3e5de751f759603bca9  ClaspKernel-0.1.7-wasm-wasip1.wasm
+7bf077dc9d8dbaedc83c176c7490ea76f633606ed6867da22c9fb928bdd9b8c1  ClaspKernel-0.1.7-windows-x64.exe
